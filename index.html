@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <script src="./weather.js" type="module"></script>
+  <script src="./picture.js" type="module"></script>
+  <link rel="stylesheet" href="./weather.css" />
+ 
+  <title>Professional Weather App</title>
+  <style>
+    .toggle-btn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #0078d7;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .toggle-btn:hover {
+      background: #005a9e;
+    }
+  </style>
+</head>
+<body>
+  <div class="weather-app">
+    <div class="search-bar">
+      <input type="text" id="locationInput" placeholder="Enter city name..." />
+      <button class="searchBtn" onclick="searchWeather()">Search</button>
+    </div>
+
+    <div class="current-weather">
+      <div class="weather-icon">
+        <img id="weatherIcon" src="https://openweathermap.org/img/wn/01d@2x.png" alt="Weather Icon">
+      </div>
+      <div class="temperature" id="temperature">--°F</div>
+      <button class="toggle-btn" id="toggleBtn">Switch to °C</button>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <h4>Humidity</h4>
+        <p id="humidity">--%</p>
+      </div>
+      <div class="info-item">
+        <h4>UV Index</h4>
+        <p id="uvIndex">--</p>
+      </div>
+      <div class="info-item">
+        <h4>Wind</h4>
+        <p id="windStatus">-- km/h</p>
+      </div>
+      <div class="info-item">
+        <h4>Visibility</h4>
+        <p id="visibility">-- km</p>
+      </div>
+      <div class="info-item">
+        <h4>Sunrise</h4>
+        <p id="sunrise">--:--</p>
+      </div>
+      <div class="info-item">
+        <h4>Sunset</h4>
+        <p id="sunset">--:--</p>
+      </div>
+      <div class="info-item">
+        <h4>Pressure</h4>
+        <p id="pressure">-- hPa</p>
+      </div>
+    </div>
+
+    <div class="forecast">
+      <h3>7-Day Forecast</h3>
+      <div class="forecast-days" id="forecast">
+        <!-- Forecast days will be inserted here -->
+      </div>
+    </div>
+
+    <div>
+      <div class="errorBox">
+        <p class="custom-error-message">
+        Oops! Something went wrong. Please try again.
+        </p>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    const temperatureEl = document.getElementById("temperature");
+    const toggleBtn = document.getElementById("toggleBtn");
+
+    let isCelsius = false; // start in Fahrenheit mode
+    let currentTemp = 0;   // base temp in Celsius (from API later)
+
+    function updateTemperatureDisplay() {
+      if (isCelsius) {
+        temperatureEl.textContent = `${currentTemp}°C`;
+        toggleBtn.textContent = "Switch to °F";
+      } else {
+        let fahrenheit = (currentTemp * 9/5) + 32;
+        temperatureEl.textContent = `${fahrenheit.toFixed(1)}°F`;
+        toggleBtn.textContent = "Switch to °C";
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      isCelsius = !isCelsius;
+      updateTemperatureDisplay();
+    });
+
+    // Initialize on load (start with Fahrenheit)
+    updateTemperatureDisplay();
+  </script>
+
+</body>
+</html>
