@@ -1,6 +1,6 @@
 body {
       font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #56ccf2, #000000);
+      background: linear-gradient(to right, #4c5558, #4c5558);
       margin: 0;
       padding: 0;
       color: #fff;
@@ -31,7 +31,7 @@ body {
     .search-bar button {
       padding: 10px 20px;
       background: white;
-      color: #2f80ed;
+      color: black;
       border: none;
       border-radius: 6px;
       cursor: pointer;
@@ -54,6 +54,7 @@ body {
 
     .temperature {
       font-size: 48px;
+      color: rgb(0, 0, 0);
       margin: 10px 0;
     }
 
@@ -149,4 +150,79 @@ body {
 }
 .errorBox > p{
     margin-left: 10px;
+}
+.header-title {
+    text-align: center;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* Forecast container in grid */
+#forecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* responsive grid */
+  gap: 15px; /* space between cards */
+  margin-top: 20px;
+  padding: 10px;
+}
+
+/* Individual forecast cards */
+.forecast-day {
+  background: rgba(255, 255, 255, 0.15); /* light grey */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  min-height: 180px;  /* reduced size */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Hover effect */
+.forecast-day:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Date title */
+.forecast-day h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+/* Forecast details */
+.forecast-day p {
+  margin: 3px 0;
+  font-size: 0.9rem;
+  color: white;
+}
+
+/* Responsive tweaks */
+@media (min-width: 1024px) {
+  #forecast {
+    grid-template-columns: repeat(4, 1fr); /* 4 per row on desktop */
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  #forecast {
+    grid-template-columns: repeat(3, 1fr); /* 3 per row on tablet */
+  }
+}
+
+@media (max-width: 767px) {
+  #forecast {
+    grid-template-columns: repeat(2, 1fr); /* 2 per row on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  #forecast {
+    grid-template-columns: 1fr; /* single column for very small screens */
+  }
 }
